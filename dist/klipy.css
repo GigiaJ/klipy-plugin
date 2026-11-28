@@ -1,0 +1,853 @@
+/* ==========================================================================
+   KLIPY GIFs, Stickers & Clips Plugin for Paradise
+   ========================================================================== */
+
+/* Composer Action Button — exact match for Paradise .timeline-*-btn metrics */
+.klipy-composer-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 4px 2px;
+  padding: 0;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted, #b5bac1);
+  opacity: 0.78;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease, transform 0.1s ease;
+}
+
+.klipy-composer-btn:hover {
+  color: var(--text-primary, var(--text-main, #f2f3f5));
+  background-color: var(--surface-hover, rgba(255, 255, 255, 0.08));
+  opacity: 1;
+}
+
+.klipy-composer-btn.is-active {
+  color: var(--brand-primary, var(--accent-color, #5865f2));
+  background-color: rgba(88, 101, 242, 0.16);
+  opacity: 1;
+}
+
+.klipy-composer-btn:active {
+  transform: scale(0.94);
+}
+
+.klipy-composer-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1.6px solid currentColor;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.mobile-tray-plugins .klipy-composer-btn {
+  width: auto;
+  height: 38px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #313338;
+  color: var(--text-primary, #f2f3f5);
+  opacity: 1;
+}
+
+/* Click-away Backdrop & Floating Popover */
+.klipy-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.klipy-popover {
+  position: fixed;
+  right: 20px;
+  bottom: 74px;
+  width: min(440px, calc(100vw - 24px));
+  height: min(520px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  background: var(--bg-surface-elevated, var(--bg-secondary, #181a20));
+  color: var(--text-primary, #f3f4f6);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+@media (max-width: 640px) {
+  .klipy-backdrop {
+    background: rgba(0, 0, 0, 0.42);
+  }
+  .klipy-popover {
+    right: 8px;
+    left: 8px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    width: auto;
+    height: min(72vh, 540px);
+    border-radius: 16px;
+  }
+}
+
+/* Header & Tabs */
+.klipy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+}
+
+.klipy-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.klipy-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.klipy-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, rgba(255, 255, 255, 0.65));
+  font-size: 12.5px;
+  font-weight: 600;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.klipy-tab.is-icon {
+  width: 28px;
+  padding: 0;
+}
+
+.klipy-tab:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary, #ffffff);
+}
+
+.klipy-tab.is-active {
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.24);
+  color: var(--text-primary, #ffffff);
+}
+
+.klipy-close-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, rgba(255, 255, 255, 0.65));
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.klipy-close-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-primary, #ffffff);
+}
+
+/* Search Input */
+.klipy-search-wrap {
+  position: relative;
+  padding: 8px 10px 6px;
+}
+
+.klipy-search-input,
+.klipy-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 32px 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  background: rgba(0, 0, 0, 0.24);
+  color: var(--text-primary, #f3f4f6);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.14s ease;
+}
+
+.klipy-search-input:focus,
+.klipy-input:focus {
+  border-color: rgba(var(--accent-rgb, 99, 102, 241), 0.72);
+}
+
+.klipy-search-clear {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted, rgba(255, 255, 255, 0.6));
+  cursor: pointer;
+  padding: 0;
+}
+
+.klipy-search-clear:hover {
+  color: var(--text-primary, #ffffff);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Category Chips */
+.klipy-categories-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 6px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.klipy-cat-nav {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted, rgba(255, 255, 255, 0.72));
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.klipy-cat-nav:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary, #ffffff);
+}
+
+.klipy-categories {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.klipy-categories::-webkit-scrollbar {
+  height: 4px;
+}
+
+.klipy-categories::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.klipy-categories::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.klipy-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary, rgba(255, 255, 255, 0.85));
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.klipy-cat-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.klipy-cat-chip.is-active {
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.28);
+  border-color: rgba(var(--accent-rgb, 99, 102, 241), 0.65);
+  color: #ffffff;
+}
+
+.klipy-cat-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.klipy-cat-label {
+  text-transform: capitalize;
+}
+
+/* Scrollable Body & Media Grid */
+.klipy-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 10px 10px;
+}
+
+.klipy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.klipy-grid.is-stickers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 420px) {
+  .klipy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .klipy-grid.is-stickers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.klipy-tile {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.klipy-tile:hover {
+  transform: translateY(-1px);
+  border-color: rgba(var(--accent-rgb, 99, 102, 241), 0.7);
+}
+
+.klipy-tile.is-sticker {
+  aspect-ratio: 1 / 1;
+  padding: 6px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.klipy-tile.is-sending {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.klipy-tile-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.klipy-tile.is-sticker .klipy-tile-media {
+  object-fit: contain;
+}
+
+.klipy-clip-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.klipy-fav-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.62);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.klipy-tile:hover .klipy-fav-btn,
+.klipy-fav-btn.is-fav {
+  opacity: 1;
+}
+
+.klipy-fav-btn.is-fav {
+  color: #fbbf24;
+  background: rgba(0, 0, 0, 0.76);
+}
+
+.klipy-skeleton-tile {
+  aspect-ratio: 4 / 3;
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: klipy-shimmer 1.3s infinite linear;
+}
+
+@keyframes klipy-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.klipy-load-more-row {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
+.klipy-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 20px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.65));
+  font-size: 13px;
+}
+
+.klipy-error-text {
+  color: #fca5a5;
+  max-width: 320px;
+}
+
+/* Onboarding & Settings */
+.klipy-onboarding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 26px 16px;
+}
+
+.klipy-onboarding-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.22);
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.klipy-onboarding-title {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.klipy-onboarding-copy {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted, rgba(255, 255, 255, 0.68));
+  max-width: 330px;
+}
+
+.klipy-onboarding-form {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.klipy-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 2px 12px;
+}
+
+.klipy-setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.klipy-setting-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.klipy-setting-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.86));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.klipy-setting-hint {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-muted, rgba(255, 255, 255, 0.56));
+}
+
+.klipy-key-row {
+  display: flex;
+  gap: 6px;
+}
+
+.klipy-key-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.klipy-segmented {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.klipy-seg-btn {
+  flex: 1;
+  appearance: none;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--text-muted, rgba(255, 255, 255, 0.68));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.klipy-seg-btn.is-active {
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.34);
+  color: #ffffff;
+}
+
+.klipy-primary-btn,
+.klipy-ghost-btn,
+.klipy-link-btn,
+.klipy-inline-link {
+  appearance: none;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.klipy-primary-btn {
+  border: none;
+  padding: 7px 14px;
+  background: var(--accent-primary, #6366f1);
+  color: #ffffff;
+}
+
+.klipy-primary-btn:disabled,
+.klipy-ghost-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.klipy-ghost-btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 11px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary, #f3f4f6);
+}
+
+.klipy-ghost-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.klipy-ghost-btn.is-danger {
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+.klipy-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(var(--accent-rgb, 99, 102, 241), 0.45);
+  padding: 6px 12px;
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.14);
+  color: #c7d2fe;
+}
+
+.klipy-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #a5b4fc;
+  font-size: 12px;
+}
+
+.klipy-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.klipy-status-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.klipy-status-pill.ok {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.klipy-status-pill.error {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+.klipy-status-pill.testing {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e5e7eb;
+}
+
+/* Footer */
+.klipy-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  font-size: 11px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.55));
+}
+
+.klipy-attribution {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.klipy-attribution:hover {
+  color: var(--text-primary, #ffffff);
+}
+
+/* ==========================================================================
+   Timeline Frameless Inline Media Renderer
+   ========================================================================== */
+
+.klipy-mixed-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.klipy-url-suppressed {
+  display: none;
+}
+
+.klipy-timeline-skeleton {
+  margin-top: 6px;
+  width: 240px;
+  height: 180px;
+  border-radius: 11px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: klipy-shimmer 1.3s infinite linear;
+}
+
+.klipy-fallback-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--link-color, #93c5fd);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.klipy-timeline-media {
+  position: relative;
+  display: inline-block;
+  margin-top: 6px;
+  border-radius: 11px;
+  overflow: hidden;
+  min-width: 120px;
+  min-height: 80px;
+  max-width: min(340px, 100%);
+  line-height: 0;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.klipy-timeline-media.is-sticker {
+  min-width: 96px;
+  min-height: 96px;
+  max-width: 168px;
+  background: transparent;
+  border-radius: 8px;
+}
+
+.klipy-timeline-media.is-clip {
+  max-width: min(380px, 100%);
+}
+
+.klipy-timeline-el {
+  display: block;
+  max-width: 100%;
+  max-height: 250px;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+}
+
+.klipy-timeline-media.is-sticker .klipy-timeline-el {
+  max-height: 160px;
+}
+
+.klipy-timeline-media.is-clip .klipy-timeline-el {
+  max-height: 260px;
+}
+
+.klipy-timeline-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.klipy-timeline-media:hover .klipy-timeline-overlay {
+  opacity: 1;
+}
+
+.klipy-timeline-pill {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.64);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.klipy-timeline-actions {
+  display: flex;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.klipy-tl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 7px;
+  border: none;
+  background: rgba(0, 0, 0, 0.68);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.klipy-tl-btn:hover {
+  background: rgba(0, 0, 0, 0.86);
+}
+
+.klipy-tl-btn.is-fav {
+  color: #fbbf24;
+}
