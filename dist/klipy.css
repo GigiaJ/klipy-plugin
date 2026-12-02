@@ -70,54 +70,38 @@
   opacity: 1;
 }
 
-/* Click-away Backdrop & Floating Popover */
-.klipy-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 9800;
-  background: transparent;
-  pointer-events: auto;
-}
-
-.klipy-popover {
-  position: fixed;
-  right: 20px;
-  bottom: 74px;
-  width: min(440px, calc(100vw - 24px));
-  height: min(520px, calc(100vh - 110px));
+/* Embedded Panel inside Paradise's emoji-sticker-board */
+.klipy-board-panel {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
-  background: var(--bg-surface-elevated, var(--bg-secondary, #181a20));
-  color: var(--text-primary, #f3f4f6);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
   overflow: hidden;
-  backdrop-filter: blur(18px);
+  background: transparent;
+  color: var(--text-primary, #f3f4f6);
 }
 
-@media (max-width: 640px) {
-  .klipy-backdrop {
-    background: rgba(0, 0, 0, 0.42);
-  }
-  .klipy-popover {
-    right: 8px;
-    left: 8px;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
-    width: auto;
-    height: min(72vh, 540px);
-    border-radius: 16px;
-  }
-}
-
-/* Header & Tabs */
+/* Header & Sub-Tabs */
 .klipy-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+}
+
+.klipy-board-panel.is-mobile .klipy-header {
+  padding: 4px 10px;
+}
+
+.klipy-board-panel.is-mobile .klipy-search-wrap {
+  padding: 6px 10px 4px;
+}
+
+.klipy-board-panel.is-mobile .klipy-search-input {
+  height: 34px;
+  font-size: 13px;
 }
 
 .klipy-tabs {
